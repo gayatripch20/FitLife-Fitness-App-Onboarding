@@ -1,0 +1,19 @@
+FITLIFE – FITNESS APP ONBOARDING
+
+Project Name: FitLife Fitness App Onboarding Flow
+
+Figma Design Link:
+https://www.figma.com/design/Ix2pxcU81CKeSM4zWNiSNH/Fitness_App_Onboarding_Flow?node-id=0-1&t=xudcOr5vX49ymS6T-1
+
+Figma Prototype Link:
+https://www.figma.com/design/Ix2pxcU81CKeSM4zWNiSNH/Fitness_App_Onboarding_Flow?node-id=0-1&t=xudcOr5vX49ymS6T-1
+
+Project Screens:
+1. Welcome Screen
+2. Fitness Goal Selection
+3. Fitness Level Selection
+4. Workout Schedule
+5. Personal Details
+6. Onboarding Completion
+
+Tool Used: Figma
