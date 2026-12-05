@@ -5,7 +5,6 @@
 ========================================= */
 
 // CENTRAL APPLICATION STATE
-
 const state = {
     screen: 0,
     goal: "",
@@ -16,8 +15,19 @@ const state = {
     weight: ""
 };
 
-// SCREEN NAMES AND PROGRESS
+// CACHE HTML ELEMENTS
+const screens = document.querySelectorAll(".screen");
+const selectionButtons = document.querySelectorAll("[data-group]");
+const nextButtons = document.querySelectorAll("[data-next]");
+const backButtons = document.querySelectorAll("[data-back]");
 
+const progressBar = document.getElementById("bar");
+const progressTrack = document.getElementById("progressTrack");
+const stepName = document.getElementById("stepName");
+
+const detailsForm = document.getElementById("details");
+
+// SCREEN NAMES
 const names = [
     "Welcome",
     "Fitness Goal",
@@ -27,29 +37,45 @@ const names = [
     "Completed"
 ];
 
-const progress = [0, 25, 50, 75, 100, 100];
-
-// DISPLAY SCREEN
-
+// DISPLAY SCREEN AND UPDATE PROGRESS
 function showScreen(number) {
 
+    // Keep screen number within valid range
     state.screen = Math.max(0, Math.min(5, number));
 
-    document.querySelectorAll(".screen").forEach((screen, index) => {
+    // Show the selected screen
+    screens.forEach((screen, index) => {
 
-        screen.classList.toggle(
-            "active",
-            index === state.screen
+        const isActive = index === state.screen;
+
+        screen.classList.toggle("active", isActive);
+
+        screen.setAttribute(
+            "aria-hidden",
+            String(!isActive)
         );
 
     });
 
-    document.querySelector("#bar").style.width =
-        progress[state.screen] + "%";
+    // Calculate progress dynamically
+    const progress = Math.min(state.screen * 25, 100);
 
-    document.querySelector("#stepName").textContent =
-        names[state.screen];
+    progressBar.style.width = progress + "%";
 
+    // Update accessibility progress information
+    progressTrack.setAttribute("aria-valuenow", progress);
+
+    // Update current screen name
+    stepName.textContent = names[state.screen];
+
+    // Move keyboard focus to the new screen heading
+    const heading = screens[state.screen].querySelector("h1");
+
+    if (heading) {
+        heading.focus();
+    }
+
+    // Scroll to the top
     window.scrollTo({
         top: 0,
         behavior: "smooth"
@@ -57,22 +83,28 @@ function showScreen(number) {
 }
 
 // SELECT FITNESS GOAL, LEVEL OR DURATION
-
 function selectOption(group, value, button) {
 
+    // Save selected value
     state[group] = value;
 
+    // Update selected card styles and accessibility
     document.querySelectorAll(
         `[data-group="${group}"]`
     ).forEach(element => {
 
-        element.classList.toggle(
-            "selected",
-            element === button
+        const isSelected = element === button;
+
+        element.classList.toggle("selected", isSelected);
+
+        element.setAttribute(
+            "aria-pressed",
+            String(isSelected)
         );
 
     });
 
+    // Clear previous validation message
     const error = document.getElementById(group + "Error");
 
     if (error) {
@@ -81,8 +113,9 @@ function selectOption(group, value, button) {
 }
 
 // ADD CLICK EVENTS TO SELECTION BUTTONS
+selectionButtons.forEach(button => {
 
-document.querySelectorAll("[data-group]").forEach(button => {
+    button.setAttribute("aria-pressed", "false");
 
     button.addEventListener("click", () => {
 
@@ -97,30 +130,29 @@ document.querySelectorAll("[data-group]").forEach(button => {
 });
 
 // VALIDATE FITNESS SELECTIONS
-
 function validStep() {
 
     const fields = {
-
         1: ["goal", "Please select a fitness goal."],
-
         2: ["level", "Please select your fitness level."],
-
         3: ["duration", "Please select a workout duration."]
-
     };
 
     const item = fields[state.screen];
 
+    // No selection required on other screens
     if (!item) {
         return true;
     }
 
+    // Check whether a selection has been made
     if (!state[item[0]]) {
 
-        document.getElementById(
+        const error = document.getElementById(
             item[0] + "Error"
-        ).textContent = item[1];
+        );
+
+        error.textContent = item[1];
 
         return false;
     }
@@ -129,8 +161,7 @@ function validStep() {
 }
 
 // CONTINUE BUTTON FUNCTIONALITY
-
-document.querySelectorAll("[data-next]").forEach(button => {
+nextButtons.forEach(button => {
 
     button.addEventListener("click", () => {
 
@@ -145,8 +176,7 @@ document.querySelectorAll("[data-next]").forEach(button => {
 });
 
 // BACK BUTTON FUNCTIONALITY
-
-document.querySelectorAll("[data-back]").forEach(button => {
+backButtons.forEach(button => {
 
     button.addEventListener("click", () => {
 
@@ -156,126 +186,131 @@ document.querySelectorAll("[data-back]").forEach(button => {
 
 });
 
-// PERSONAL DETAILS FORM VALIDATION
+// VALIDATE PERSONAL DETAILS
+detailsForm.addEventListener("submit", event => {
 
-document.getElementById("details").addEventListener(
-    "submit",
-    event => {
+    event.preventDefault();
 
-        event.preventDefault();
+    // Read personal information
+    const age = Number(
+        document.getElementById("age").value
+    );
 
-        const age = Number(
-            document.getElementById("age").value
-        );
+    const height = Number(
+        document.getElementById("height").value
+    );
 
-        const height = Number(
-            document.getElementById("height").value
-        );
+    const weight = Number(
+        document.getElementById("weight").value
+    );
 
-        const weight = Number(
-            document.getElementById("weight").value
-        );
+    const error = document.getElementById("detailsError");
 
-        if (
-            age < 13 || age > 100 ||
-            height < 100 || height > 250 ||
-            weight < 30 || weight > 300
-        ) {
+    // Check empty and invalid values
+    if (
+        !document.getElementById("age").value.trim() ||
+        !document.getElementById("height").value.trim() ||
+        !document.getElementById("weight").value.trim() ||
+        !Number.isFinite(age) ||
+        age < 13 || age > 100 ||
+        !Number.isFinite(height) ||
+        height < 100 || height > 250 ||
+        !Number.isFinite(weight) ||
+        weight < 30 || weight > 300
+    ) {
 
-            document.getElementById(
-                "detailsError"
-            ).textContent =
-                "Enter valid age (13–100), height (100–250 cm), and weight (30–300 kg).";
+        error.textContent =
+            "Please enter valid age (13–100), height (100–250 cm), and weight (30–300 kg).";
 
-            return;
-        }
-
-        // STORE PERSONAL DETAILS
-
-        Object.assign(state, {
-            age,
-            height,
-            weight
-        });
-
-        // DISPLAY SELECTED INFORMATION
-
-        document.getElementById("sumGoal").textContent =
-            state.goal;
-
-        document.getElementById("sumLevel").textContent =
-            state.level;
-
-        document.getElementById("sumDuration").textContent =
-            state.duration;
-
-        document.getElementById("sumDetails").textContent =
-            `${age} years · ${height} cm · ${weight} kg`;
-
-        // OPEN COMPLETION SCREEN
-
-        showScreen(5);
-
+        return;
     }
-);
+
+    // Clear validation message
+    error.textContent = "";
+
+    // Store personal details
+    Object.assign(state, {
+        age: age,
+        height: height,
+        weight: weight
+    });
+
+    // Display selected fitness goal
+    document.getElementById("sumGoal").textContent =
+        state.goal;
+
+    // Display selected fitness level
+    document.getElementById("sumLevel").textContent =
+        state.level;
+
+    // Display selected workout duration
+    document.getElementById("sumDuration").textContent =
+        state.duration;
+
+    // Display personal information
+    document.getElementById("sumDetails").textContent =
+        `${age} years · ${height} cm · ${weight} kg`;
+
+    // Open completion screen
+    showScreen(5);
+
+});
 
 // START AGAIN FUNCTIONALITY
-
 document.getElementById("restart").addEventListener(
     "click",
     () => {
 
-        // RESET APPLICATION DATA
-
+        // Reset all application data
         Object.assign(state, {
-
             screen: 0,
-
             goal: "",
-
             level: "",
-
             duration: "",
-
             age: "",
-
             height: "",
-
             weight: ""
+        });
+
+        // Remove selected card styles
+        selectionButtons.forEach(element => {
+
+            element.classList.remove("selected");
+
+            element.setAttribute(
+                "aria-pressed",
+                "false"
+            );
 
         });
 
-        // REMOVE SELECTED CARD STYLES
+        // Reset personal details form
+        detailsForm.reset();
 
-        document.querySelectorAll("[data-group]").forEach(
-            element => {
+        // Clear all error messages
+        document.querySelectorAll(".error").forEach(element => {
 
-                element.classList.remove("selected");
+            element.textContent = "";
 
-            }
-        );
+        });
 
-        // RESET PERSONAL DETAILS FORM
+        // Clear completion summary
+        [
+            "sumGoal",
+            "sumLevel",
+            "sumDuration",
+            "sumDetails"
+        ].forEach(id => {
 
-        document.getElementById("details").reset();
+            document.getElementById(id).textContent = "";
 
-        // CLEAR ERROR MESSAGES
+        });
 
-        document.querySelectorAll(".error").forEach(
-            element => {
-
-                element.textContent = "";
-
-            }
-        );
-
-        // RETURN TO WELCOME SCREEN
-
+        // Return to welcome screen
         showScreen(0);
 
     }
 );
 
 // INITIALIZE APPLICATION
-
 showScreen(0);
