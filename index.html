@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLife - Fitness Onboarding</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<main class="app">
+
+    <header>
+        <div class="brand">FitLife</div>
+
+        <div class="progress">
+            <div class="progress-track">
+                <span id="bar"></span>
+            </div>
+            <small id="stepName">Welcome</small>
+        </div>
+    </header>
+
+    <!-- SCREEN 1: WELCOME -->
+    <section class="screen active" id="s0">
+
+        <div class="art">🧘‍♀️</div>
+
+        <p class="eyebrow">YOUR HEALTHIER TOMORROW STARTS TODAY</p>
+
+        <h1>Your Fitness Journey Starts Here</h1>
+
+        <p class="desc">
+            Build healthy habits, stay active, and achieve
+            your fitness goals with FitLife.
+        </p>
+
+        <button class="primary" data-next>
+            Get Started →
+        </button>
+
+        <p class="tagline">Small Steps. Big Results.</p>
+
+    </section>
+
+    <!-- SCREEN 2: FITNESS GOAL -->
+    <section class="screen" id="s1">
+
+        <span class="pill">STEP 1 OF 4</span>
+
+        <h1>What's Your Fitness Goal?</h1>
+
+        <p class="desc">
+            Choose your primary goal so we can personalize
+            your fitness journey.
+        </p>
+
+        <div class="choices">
+
+            <button data-group="goal" data-value="Lose Weight">
+                🏃‍♀️
+                <span>
+                    <b>Lose Weight</b>
+                    <small>Burn calories and improve fitness.</small>
+                </span>
+            </button>
+
+            <button data-group="goal" data-value="Stay Fit">
+                🤸‍♀️
+                <span>
+                    <b>Stay Fit</b>
+                    <small>Maintain a healthy lifestyle.</small>
+                </span>
+            </button>
+
+            <button data-group="goal" data-value="Build Muscle">
+                💪
+                <span>
+                    <b>Build Muscle</b>
+                    <small>Develop strength and muscle.</small>
+                </span>
+            </button>
+
+        </div>
+
+        <p class="error" id="goalError"></p>
+
+        <nav>
+            <button class="secondary" data-back>Back</button>
+            <button class="primary" data-next>Continue →</button>
+        </nav>
+
+    </section>
+
+    <!-- SCREEN 3: FITNESS LEVEL -->
+    <section class="screen" id="s2">
+
+        <span class="pill">STEP 2 OF 4</span>
+
+        <h1>What's Your Fitness Level?</h1>
+
+        <p class="desc">
+            Tell us about your experience so we can
+            recommend suitable workouts.
+        </p>
+
+        <div class="choices vertical">
+
+            <button data-group="level" data-value="Beginner">
+                <span>
+                    <b>Beginner</b>
+                    <small>New to fitness and just getting started.</small>
+                </span>
+            </button>
+
+            <button data-group="level" data-value="Intermediate">
+                <span>
+                    <b>Intermediate</b>
+                    <small>I exercise regularly and know basic workouts.</small>
+                </span>
+            </button>
+
+            <button data-group="level" data-value="Advanced">
+                <span>
+                    <b>Advanced</b>
+                    <small>I have good fitness experience and train regularly.</small>
+                </span>
+            </button>
+
+        </div>
+
+        <p class="error" id="levelError"></p>
+
+        <nav>
+            <button class="secondary" data-back>Back</button>
+            <button class="primary" data-next>Continue →</button>
+        </nav>
+
+    </section>
+
+    <!-- SCREEN 4: WORKOUT SCHEDULE -->
+    <section class="screen" id="s3">
+
+        <span class="pill">STEP 3 OF 4</span>
+
+        <h1>Plan Your Workout Schedule</h1>
+
+        <p class="desc">
+            Choose your preferred daily workout duration.
+        </p>
+
+        <div class="durations">
+
+            <button data-group="duration" data-value="15 Minutes">
+                <b>15</b>
+                Minutes
+                <small>Quick</small>
+            </button>
+
+            <button data-group="duration" data-value="30 Minutes">
+                <b>30</b>
+                Minutes
+                <small>Regular</small>
+            </button>
+
+            <button data-group="duration" data-value="45 Minutes">
+                <b>45</b>
+                Minutes
+                <small>Extended</small>
+            </button>
+
+        </div>
+
+        <p class="error" id="durationError"></p>
+
+        <nav>
+            <button class="secondary" data-back>Back</button>
+            <button class="primary" data-next>Continue →</button>
+        </nav>
+
+    </section>
+
+    <!-- SCREEN 5: PERSONAL DETAILS -->
+    <section class="screen" id="s4">
+
+        <span class="pill">STEP 4 OF 4</span>
+
+        <h1>Tell Us About Yourself</h1>
+
+        <p class="desc">
+            A few details will help us personalize your
+            fitness experience.
+        </p>
+
+        <form id="details">
+
+            <label>
+                Age
+                <input
+                    id="age"
+                    type="number"
+                    min="13"
+                    max="100"
+                    placeholder="Enter your age"
+                    required
+                >
+            </label>
+
+            <label>
+                Height (cm)
+                <input
+                    id="height"
+                    type="number"
+                    min="100"
+                    max="250"
+                    placeholder="Enter your height"
+                    required
+                >
+            </label>
+
+            <label>
+                Weight (kg)
+                <input
+                    id="weight"
+                    type="number"
+                    min="30"
+                    max="300"
+                    placeholder="Enter your weight"
+                    required
+                >
+            </label>
+
+            <p class="privacy">
+                Your information is used only to personalize
+                your fitness experience.
+            </p>
+
+            <p class="error" id="detailsError"></p>
+
+            <nav>
+                <button type="button" class="secondary" data-back>
+                    Back
+                </button>
+
+                <button class="primary" type="submit">
+                    Complete Setup ✓
+                </button>
+            </nav>
+
+        </form>
+
+    </section>
+
+    <!-- SCREEN 6: COMPLETION -->
+    <section class="screen" id="s5">
+
+        <div class="medal">🏅</div>
+
+        <span class="pill success">ONBOARDING COMPLETE</span>
+
+        <h1>You're Ready!</h1>
+
+        <p class="desc">
+            Your fitness journey starts today.
+            Stay consistent, stay motivated, and achieve your goals!
+        </p>
+
+        <div class="summary">
+
+            <p>
+                Your Goal
+                <b id="sumGoal"></b>
+            </p>
+
+            <p>
+                Your Fitness Level
+                <b id="sumLevel"></b>
+            </p>
+
+            <p>
+                Your Workout Plan
+                <b id="sumDuration"></b>
+            </p>
+
+            <p>
+                Your Details
+                <b id="sumDetails"></b>
+            </p>
+
+        </div>
+
+        <p class="tagline">Every Step Counts!</p>
+
+        <button class="primary" id="restart">
+            Start Again ↻
+        </button>
+
+    </section>
+
+    <footer>
+        Made with care for your fitness journey · FitLife
+    </footer>
+
+</main>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>

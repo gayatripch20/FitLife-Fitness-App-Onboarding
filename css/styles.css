@@ -1,0 +1,368 @@
+
+/* =========================================
+   FITLIFE FITNESS ONBOARDING APPLICATION
+   CSS DESIGN AND STYLING
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 24px 14px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #f7f5ff, #eeedff);
+    font-family: Arial, sans-serif;
+    color: #242238;
+}
+
+.app {
+    width: min(100%, 510px);
+    min-height: 680px;
+    background: #ffffff;
+    border-radius: 26px;
+    padding: 25px 32px;
+    box-shadow: 0 18px 55px #34246b18;
+}
+
+/* HEADER */
+
+.brand {
+    text-align: center;
+    color: #6847e8;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.progress {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 28px;
+    color: #77758b;
+}
+
+.progress-track {
+    height: 6px;
+    background: #eeeaf8;
+    border-radius: 20px;
+    flex: 1;
+    overflow: hidden;
+}
+
+.progress-track span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: #6847e8;
+    transition: width 0.3s;
+}
+
+.progress small {
+    font-size: 11px;
+}
+
+/* SCREEN NAVIGATION */
+
+.screen {
+    display: none;
+    animation: fade 0.25s;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* HEADINGS AND TEXT */
+
+h1 {
+    text-align: center;
+    font-size: 26px;
+    line-height: 1.2;
+    margin: 16px 0 10px;
+}
+
+.desc {
+    text-align: center;
+    color: #77758b;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0 auto 24px;
+    max-width: 370px;
+}
+
+.eyebrow {
+    text-align: center;
+    color: #6847e8;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.art,
+.medal {
+    text-align: center;
+    font-size: 86px;
+    margin: 22px auto;
+}
+
+.tagline {
+    text-align: center;
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: 22px;
+}
+
+/* BUTTONS */
+
+.primary,
+.secondary {
+    border: 0;
+    border-radius: 11px;
+    padding: 13px 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.18s;
+}
+
+.primary {
+    background: #6847e8;
+    color: white;
+    box-shadow: 0 6px 15px #6847e833;
+}
+
+.primary:hover {
+    background: #5033c7;
+    transform: translateY(-2px);
+}
+
+.secondary {
+    background: #f0edfb;
+    color: #6847e8;
+}
+
+.screen > .primary {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* STEP LABEL */
+
+.pill {
+    display: table;
+    margin: 0 auto 16px;
+    background: #6847e8;
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* FITNESS GOAL AND LEVEL CARDS */
+
+.choices {
+    display: grid;
+    gap: 11px;
+}
+
+.choices button {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    width: 100%;
+    padding: 14px;
+    border: 1.5px solid #e8e5f3;
+    background: white;
+    border-radius: 13px;
+    cursor: pointer;
+    font-size: 25px;
+    transition: 0.18s;
+}
+
+.choices button span {
+    display: grid;
+    gap: 5px;
+    font-size: 14px;
+}
+
+.choices small {
+    font-size: 12px;
+    color: #77758b;
+}
+
+.choices button.selected,
+.durations button.selected {
+    border-color: #6847e8;
+    background: #eeeaff;
+    box-shadow: 0 0 0 2px #6847e81a;
+}
+
+.vertical button {
+    background: #f8f6ff;
+    padding: 17px;
+}
+
+.vertical button span {
+    width: 100%;
+}
+
+/* WORKOUT DURATION */
+
+.durations {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    margin: 35px 0 20px;
+}
+
+.durations button {
+    min-height: 110px;
+    border: 1.5px solid #e8e5f3;
+    border-radius: 13px;
+    background: white;
+    display: grid;
+    place-content: center;
+    gap: 5px;
+    cursor: pointer;
+    color: #242238;
+}
+
+.durations b {
+    font-size: 27px;
+    color: #6847e8;
+}
+
+.durations small {
+    color: #77758b;
+}
+
+/* BACK AND CONTINUE */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+nav button {
+    flex: 1;
+}
+
+/* ERROR MESSAGES */
+
+.error {
+    min-height: 16px;
+    text-align: center;
+    color: #d44848;
+    font-size: 12px;
+}
+
+/* PERSONAL DETAILS FORM */
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 13px 0;
+}
+
+input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1.5px solid #e8e5f3;
+    border-radius: 9px;
+    background: #faf9ff;
+}
+
+input:focus {
+    outline: 2px solid #c8bcff;
+}
+
+.privacy {
+    text-align: center;
+    color: #77758b;
+    font-size: 11px;
+}
+
+/* COMPLETION SCREEN */
+
+.success {
+    background: #e8f8ef;
+    color: #21864b;
+}
+
+.summary {
+    background: #f7f5ff;
+    border-radius: 13px;
+    padding: 9px 15px;
+}
+
+.summary p {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid #e9e5f7;
+    padding: 9px 0;
+    margin: 0;
+    font-size: 12px;
+}
+
+.summary p:last-child {
+    border: 0;
+}
+
+.summary b {
+    text-align: right;
+}
+
+.screen .medal {
+    margin: 5px auto 12px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: #aaa7b7;
+    font-size: 10px;
+    margin-top: 28px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 480px) {
+
+    .app {
+        padding: 22px 18px;
+    }
+
+    .durations {
+        gap: 6px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+}
