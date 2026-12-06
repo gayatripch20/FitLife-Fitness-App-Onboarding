@@ -1,0 +1,8 @@
+Finding ID,Priority,Issue,Evidence / Pain Point,Recommendation
+F-01,Critical,JavaScript syntax error,The back-button event-listener block is not closed correctly; the script may fail to load.,Close the callback and loop correctly; check the browser console and test all navigation.
+F-02,Critical,Incomplete HTML structure,"The evaluator reports missing Workout Schedule, Personal Details, Completion sections and closing tags.",Complete all screens and closing tags; validate the HTML document.
+F-03,Major,Personal-details form not handled,"Age, height and weight are not validated or stored, so the completion summary cannot be populated reliably.","Handle form submission, validate values, store them, display errors and populate the summary."
+F-04,Major,Incomplete duration CSS rule,The `.durations` CSS rule is cut off and may cause stylesheet parsing or layout problems.,Complete the grid rule and test desktop and mobile layouts.
+F-05,Minor,Individual event listeners on buttons,The evaluator recommends avoiding a separate listener on every button as the interface grows.,Use event delegation on a stable parent and route actions through data attributes.
+F-06,Suggestion,Keyboard navigation for choice cards,The evaluator recommends arrow-key navigation between choice cards.,Support arrow keys while retaining Enter/Space activation and visible focus styling.
+F-07,Major,Hard-coded progress calculation,An earlier evaluator finding notes a fixed multiplier such as `state.screen * 25`.,Calculate progress using the actual number of steps and update accessible progress values.

@@ -1,0 +1,7 @@
+WHY THIS FILE IS FILLED THIS WAY
+
+The earlier ZIP included a blank recording template because no real participant recordings or observation notes had been supplied.
+
+This updated package replaces that empty template with a filled, evidence-based inspection log. Each row is tied to a finding shown in the SkillPilots evaluator screenshots. Where the screenshots do not establish an outcome (for example, mobile viewport testing), the result is explicitly marked Not assessed.
+
+This is not a claim that eight people participated in user testing. Do not describe these rows as participant interviews or real user sessions. If your SkillPilots task specifically requires actual user recordings, you must conduct those sessions and attach the genuine recordings.
