@@ -45,10 +45,10 @@
         <h2 id="goalTitle" tabindex="-1">What is your main fitness goal?</h2>
         <p class="intro">Choose the result you would most like to work toward.</p>
         <div class="choice-grid" data-choice-group="goal" role="group" aria-label="Fitness goal">
-          <button class="choice-card" type="button" data-value="Build strength" aria-pressed="false"><span class="choice-icon">🏋️</span><strong>Build strength</strong><small>Feel stronger every day</small></button>
-          <button class="choice-card" type="button" data-value="Lose weight" aria-pressed="false"><span class="choice-icon">🥗</span><strong>Lose weight</strong><small>Create healthy habits</small></button>
-          <button class="choice-card" type="button" data-value="Improve fitness" aria-pressed="false"><span class="choice-icon">🏃</span><strong>Improve fitness</strong><small>Build stamina and energy</small></button>
-          <button class="choice-card" type="button" data-value="Stay active" aria-pressed="false"><span class="choice-icon">🌿</span><strong>Stay active</strong><small>Move more consistently</small></button>
+          <button class="choice-card" type="button" data-value="Build strength" aria-pressed="false"><span class="choice-icon" aria-hidden="true">🏋️</span><strong>Build strength</strong><small>Feel stronger every day</small></button>
+          <button class="choice-card" type="button" data-value="Lose weight" aria-pressed="false"><span class="choice-icon" aria-hidden="true">🥗</span><strong>Lose weight</strong><small>Create healthy habits</small></button>
+          <button class="choice-card" type="button" data-value="Improve fitness" aria-pressed="false"><span class="choice-icon" aria-hidden="true">🏃</span><strong>Improve fitness</strong><small>Build stamina and energy</small></button>
+          <button class="choice-card" type="button" data-value="Stay active" aria-pressed="false"><span class="choice-icon" aria-hidden="true">🌿</span><strong>Stay active</strong><small>Move more consistently</small></button>
         </div>
         <p class="error-message" id="goalError" role="alert"></p>
         <div class="button-row"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn btn-primary" type="button" data-next>Continue</button></div>
@@ -59,9 +59,9 @@
         <h2 id="levelTitle" tabindex="-1">How would you describe your fitness level?</h2>
         <p class="intro">There is no wrong answer. We’ll use this to suggest a comfortable starting point.</p>
         <div class="choice-list" data-choice-group="level" role="group" aria-label="Fitness level">
-          <button class="choice-card horizontal" type="button" data-value="Beginner" aria-pressed="false"><span class="choice-icon">🌱</span><span><strong>Beginner</strong><small>I’m just getting started</small></span></button>
-          <button class="choice-card horizontal" type="button" data-value="Intermediate" aria-pressed="false"><span class="choice-icon">🌿</span><span><strong>Intermediate</strong><small>I exercise from time to time</small></span></button>
-          <button class="choice-card horizontal" type="button" data-value="Advanced" aria-pressed="false"><span class="choice-icon">🔥</span><span><strong>Advanced</strong><small>I have a regular routine</small></span></button>
+          <button class="choice-card horizontal" type="button" data-value="Beginner" aria-pressed="false"><span class="choice-icon" aria-hidden="true">🌱</span><span><strong>Beginner</strong><small>I’m just getting started</small></span></button>
+          <button class="choice-card horizontal" type="button" data-value="Intermediate" aria-pressed="false"><span class="choice-icon" aria-hidden="true">🌿</span><span><strong>Intermediate</strong><small>I exercise from time to time</small></span></button>
+          <button class="choice-card horizontal" type="button" data-value="Advanced" aria-pressed="false"><span class="choice-icon" aria-hidden="true">🔥</span><span><strong>Advanced</strong><small>I have a regular routine</small></span></button>
         </div>
         <p class="error-message" id="levelError" role="alert"></p>
         <div class="button-row"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn btn-primary" type="button" data-next>Continue</button></div>
@@ -84,12 +84,12 @@
       <section class="screen" data-screen="4" aria-labelledby="detailsTitle" hidden>
         <p class="eyebrow">STEP 4 OF 4</p>
         <h2 id="detailsTitle" tabindex="-1">A few details to personalize your plan</h2>
-        <p class="intro">These optional planning details help demonstrate form validation in this prototype.</p>
+        <p class="intro">Enter the details below to complete this onboarding prototype.</p>
         <form id="detailsForm" novalidate>
           <div class="form-grid">
-            <label>Age <span>(13–120)</span><input name="age" type="number" min="13" max="120" inputmode="numeric" placeholder="e.g. 24" required></label>
-            <label>Height (cm) <span>(100–250)</span><input name="height" type="number" min="100" max="250" inputmode="decimal" placeholder="e.g. 165" required></label>
-            <label>Weight (kg) <span>(25–300)</span><input name="weight" type="number" min="25" max="300" inputmode="decimal" placeholder="e.g. 60" required></label>
+            <label for="age">Age <span>(13–120)</span><input id="age" name="age" type="number" min="13" max="120" inputmode="numeric" placeholder="e.g. 24" required></label>
+            <label for="height">Height (cm) <span>(100–250)</span><input id="height" name="height" type="number" min="100" max="250" inputmode="decimal" placeholder="e.g. 165" required></label>
+            <label for="weight">Weight (kg) <span>(25–300)</span><input id="weight" name="weight" type="number" min="25" max="300" inputmode="decimal" placeholder="e.g. 60" required></label>
           </div>
           <p class="error-message" id="detailsError" role="alert"></p>
           <div class="button-row"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn btn-primary" type="submit">Create my plan</button></div>

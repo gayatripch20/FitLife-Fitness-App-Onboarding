@@ -1,4 +1,4 @@
-:root {
+ :root {
   --primary: #6847e8;
   --primary-dark: #5032c5;
   --ink: #202033;
@@ -31,7 +31,7 @@ button { cursor: pointer; }
 .progress-track { height: 8px; overflow: hidden; border-radius: 99px; background: #eeeaf8; }
 .progress-bar { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--primary), #a18cff); transition: width .35s ease; }
 .screen { animation: enter .25s ease both; }
-.screen[hidden] { display: none; }
+.screen[hidden] { display: none !important; }
 @keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .eyebrow { color: var(--primary); font-size: .72rem; letter-spacing: .13em; font-weight: 800; margin: 0 0 12px; }
 h1, h2 { margin: 0; line-height: 1.12; letter-spacing: -.04em; }
@@ -49,11 +49,11 @@ h2 { font-size: clamp(1.8rem, 5vw, 2.45rem); max-width: 620px; }
 .choice-card:hover { border-color: #b6a8f5; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(60,40,130,.08); }
 .choice-card.selected { border-color: var(--primary); background: var(--soft); box-shadow: 0 0 0 2px rgba(104,71,232,.10); }
 .choice-card:focus-visible, .btn:focus-visible, input:focus-visible { outline: 3px solid #a995ff; outline-offset: 3px; }
+.horizontal { flex-direction: row; align-items: center; min-height: 86px; gap: 15px; }
+.horizontal .choice-icon { font-size: 2rem; }
 .choice-icon { font-size: 1.8rem; }
 .choice-card strong { font-size: .98rem; }
 .choice-card small { color: var(--muted); font-size: .82rem; line-height: 1.35; }
-.horizontal { flex-direction: row; align-items: center; min-height: 86px; gap: 15px; }
-.horizontal .choice-icon { font-size: 2rem; }
 .durations { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .duration-card { align-items: center; text-align: center; min-height: 145px; padding: 15px 8px; }
 .duration-number { color: var(--primary); font-size: 2.25rem; font-weight: 850; line-height: 1; }
@@ -90,5 +90,10 @@ input:focus { border-color: var(--primary); }
   .btn { padding: 0 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }
