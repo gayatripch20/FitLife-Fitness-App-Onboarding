@@ -1,42 +1,33 @@
-# FitLife – Fitness App Onboarding Flow
+# FitLife – Responsive Fitness App Onboarding
 
-## Introduction
-FitLife is a modern fitness application onboarding UI/UX
-design project created using Figma.
+This folder contains a responsive six-screen web prototype and supporting project documentation.
 
-## Aim
-To create a simple, interactive and user-friendly
-onboarding experience for a fitness application.
+## Open in PyCharm
+1. Extract the ZIP file.
+2. Open PyCharm and choose **File → Open**.
+3. Select the extracted `FitLife_Responsive_Final` folder.
+4. Open `index.html` in Chrome (right-click the file and choose **Open in Browser**, if available).
 
-## Objectives
-- Help users select fitness goals.
-- Allow users to choose fitness levels.
-- Select workout days and duration.
-- Collect basic personal details.
-- Provide interactive screen navigation.
+## Project structure
+- `index.html` – six onboarding screens and accessible form markup.
+- `css/styles.css` – responsive styling for mobile, tablet and desktop.
+- `js/app.js` – navigation, selection, keyboard focus movement, form validation and completion summary.
+- `docs/PROJECT_REPORT.md` – project report.
+- `docs/RESPONSIVE_SPECIFICATIONS.md` – suggested Figma frames, breakpoints and layout behavior.
+- `docs/USABILITY_TEST.md` – usability test plan and results sheet. Run the checks and record actual outcomes before submission.
+- `FIGMA_LINK.txt` – add your real Figma share link here.
 
-## Tools Used
-- Figma
-- GitHub
+## Test the onboarding flow
+1. Click **Let’s get started**.
+2. Select a fitness goal, fitness level and workout duration.
+3. Enter valid age, height and weight values.
+4. Check the completion summary.
+5. Test Back and Start again.
+6. Use Chrome DevTools device toolbar to inspect 390 × 844, 768 × 1024 and 1440 × 900 viewports.
+7. Test keyboard navigation on the choice cards and update `docs/USABILITY_TEST.md` with the results you observe.
 
-## Screens
-1. Welcome Screen
-2. Fitness Goal Selection
-3. Fitness Level Selection
-4. Workout Schedule
-5. Personal Details
-6. Onboarding Completion
+## Important SkillPilots note
+The task shown in SkillPilots asks for a responsive prototype in Figma. This ZIP provides the working web prototype and supporting documents; it does not contain or publish your Figma design. Create the mobile, tablet and desktop frames in your own Figma file, connect the prototype interactions, and paste your actual Figma share URL into `FIGMA_LINK.txt` and the SkillPilots submission. Do not use a placeholder or invented link.
 
-## Prototype Features
-- Interactive navigation
-- Selectable cards
-- Back and Continue buttons
-- Workout schedule selection
-- Micro-interactions
-
-## Figma Prototype
-https://www.figma.com/design/Ix2pxcU81CKeSM4zWNiSNH/Fitness_App_Onboarding_Flow?node-id=0-1&t=xudcOr5vX49ymS6T-1
-
-## Conclusion
-FitLife provides a structured and interactive
-onboarding experience for new fitness app users.
+## GitHub
+Upload the extracted folder contents to your FitLife GitHub repository. Verify that `index.html`, `css/`, `js/` and `docs/` are visible on GitHub, then submit the repository URL and your real Figma URL on SkillPilots.

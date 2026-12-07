@@ -1,335 +1,134 @@
-"use strict";
+(() => {
+  "use strict";
 
-// ------------------------------------------
-// FITLIFE FITNESS ONBOARDING APPLICATION
-// ------------------------------------------
+  const screens = Array.from(document.querySelectorAll(".screen"));
+  const progressFill = document.getElementById("progress-fill");
+  const progressTrack = document.querySelector(".progress-track");
+  const stepLabel = document.getElementById("step-label");
+  const progressLabel = document.getElementById("progress-label");
+  const backButton = document.getElementById("back");
+  const continueButton = document.getElementById("continue");
+  const detailsForm = document.getElementById("details-form");
+  const labels = ["WELCOME", "YOUR GOAL", "FITNESS LEVEL", "WORKOUT TIME", "YOUR DETAILS", "COMPLETE"];
+  const state = { screen: 0, goal: "", level: "", duration: "", age: "", height: "", weight: "" };
 
-// Application data
-const state = {
-    screen: 0,
-    goal: "",
-    level: "",
-    duration: "",
-    age: "",
-    height: "",
-    weight: ""
-};
-
-// Screen information
-const screens = Array.from(document.querySelectorAll(".screen"));
-const main = document.querySelector(".app-card");
-const progressBar = document.getElementById("bar");
-const progressTrack = document.getElementById("progressTrack");
-const progressText = document.getElementById("progressText");
-const stepName = document.getElementById("stepName");
-
-const screenNames = [
-    "Welcome",
-    "Fitness Goal",
-    "Fitness Level",
-    "Workout Schedule",
-    "Personal Details",
-    "Completed"
-];
-
-const selectionErrors = {
-    goal: "Please select your fitness goal.",
-    level: "Please select your fitness level.",
-    duration: "Please select your workout duration."
-};
-
-// ------------------------------------------
-// SCREEN NAVIGATION AND PROGRESS
-// ------------------------------------------
-
-function showScreen(index) {
-    if (index < 0 || index >= screens.length) {
-        return;
-    }
-
-    state.screen = index;
-
-    screens.forEach((screen, screenIndex) => {
-        const isActive = screenIndex === index;
-
-        screen.classList.toggle("active", isActive);
-        screen.setAttribute("aria-hidden", String(!isActive));
-        screen.inert = !isActive;
-    });
-
-    stepName.textContent = screenNames[index];
-
-    // Calculate progress using the actual number of screens.
-    const totalSteps = screens.length - 1;
-    const progress = Math.round((index / totalSteps) * 100);
-
-    progressBar.style.width = `${progress}%`;
-    progressTrack.setAttribute("aria-valuenow", String(progress));
-    progressText.textContent = `${progress}% completed`;
-
-    const heading = screens[index].querySelector("h1, h2");
-
-    if (heading) {
-        heading.focus();
-    }
-}
-
-// ------------------------------------------
-// CHOICE SELECTION
-// ------------------------------------------
-
-function selectChoice(button) {
-    const group = button.closest("[data-choice-group]");
-
-    if (!group) {
-        return;
-    }
-
-    const groupName = group.dataset.choiceGroup;
-    const selectedValue = button.dataset.value;
-
-    if (!groupName || !selectedValue) {
-        return;
-    }
-
-    // Save the selected value.
-    state[groupName] = selectedValue;
-
-    // Update all choices in this group.
-    const choices = group.querySelectorAll(".choice-card");
-
-    choices.forEach((choice) => {
-        const isSelected = choice === button;
-
-        choice.classList.toggle("selected", isSelected);
-        choice.setAttribute("aria-pressed", String(isSelected));
-    });
-
-    // Clear the corresponding validation message.
-    const errorElement = document.getElementById(`${groupName}Error`);
-
-    if (errorElement) {
-        errorElement.textContent = "";
-    }
-}
-
-// ------------------------------------------
-// VALIDATION
-// ------------------------------------------
-
-function validateSelection(groupName) {
-    if (state[groupName]) {
-        return true;
-    }
-
-    const errorElement = document.getElementById(`${groupName}Error`);
-
-    if (errorElement) {
-        errorElement.textContent = selectionErrors[groupName];
-    }
-
+  function canContinue() {
+    if (state.screen === 0) return true;
+    if (state.screen === 1) return Boolean(state.goal);
+    if (state.screen === 2) return Boolean(state.level);
+    if (state.screen === 3) return Boolean(state.duration);
     return false;
-}
+  }
 
-function validateCurrentScreen() {
-    if (state.screen === 1) {
-        return validateSelection("goal");
+  function render() {
+    screens.forEach((screen, index) => {
+      const isActive = index === state.screen;
+      screen.classList.toggle("active", isActive);
+      screen.setAttribute("aria-hidden", String(!isActive));
+      screen.inert = !isActive;
+    });
+
+    stepLabel.textContent = labels[state.screen];
+    progressLabel.textContent = `Step ${state.screen + 1} of 6`;
+    const progress = state.screen === 5 ? 100 : Math.round((state.screen / 5) * 100);
+    progressFill.style.width = `${progress}%`;
+    progressTrack.setAttribute("aria-valuenow", String(progress));
+    backButton.disabled = state.screen === 0 || state.screen === 5;
+    continueButton.hidden = state.screen >= 4;
+    continueButton.disabled = !canContinue();
+    document.getElementById("footer-hint").textContent =
+      state.screen === 5 ? "Thanks for choosing FitLife" : "You’re in control of your pace";
+  }
+
+  function goTo(index) {
+    state.screen = Math.max(0, Math.min(screens.length - 1, index));
+    render();
+    const heading = screens[state.screen].querySelector("h1, h2");
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: true });
     }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
-    if (state.screen === 2) {
-        return validateSelection("level");
-    }
+  document.querySelectorAll("[data-choice-group]").forEach(group => {
+    const options = Array.from(group.querySelectorAll("[data-value]"));
+    options.forEach((button, index) => {
+      button.setAttribute("aria-pressed", "false");
+      button.addEventListener("click", () => {
+        options.forEach(option => {
+          option.classList.remove("selected");
+          option.setAttribute("aria-pressed", "false");
+        });
+        button.classList.add("selected");
+        button.setAttribute("aria-pressed", "true");
+        state[group.dataset.choiceGroup] = button.dataset.value;
+        render();
+      });
+      button.addEventListener("keydown", event => {
+        let nextIndex = index;
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (index + 1) % options.length;
+        else if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (index - 1 + options.length) % options.length;
+        else return;
+        event.preventDefault();
+        options[nextIndex].focus();
+      });
+    });
+  });
 
-    if (state.screen === 3) {
-        return validateSelection("duration");
-    }
+  document.querySelectorAll("[data-next]").forEach(button => {
+    button.addEventListener("click", () => goTo(1));
+  });
+  continueButton.addEventListener("click", () => {
+    if (canContinue()) goTo(state.screen + 1);
+  });
+  backButton.addEventListener("click", () => goTo(state.screen - 1));
 
-    return true;
-}
-
-// ------------------------------------------
-// PERSONAL DETAILS FORM
-// ------------------------------------------
-
-const detailsForm = document.getElementById("detailsForm");
-const detailsError = document.getElementById("detailsError");
-
-detailsForm.addEventListener("submit", function (event) {
+  detailsForm.addEventListener("submit", event => {
     event.preventDefault();
-
-    const ageInput = document.getElementById("age");
-    const heightInput = document.getElementById("height");
-    const weightInput = document.getElementById("weight");
-
-    const age = Number(ageInput.value);
-    const height = Number(heightInput.value);
-    const weight = Number(weightInput.value);
-
-    if (
-        !ageInput.value.trim() ||
-        !heightInput.value.trim() ||
-        !weightInput.value.trim()
-    ) {
-        detailsError.textContent = "Please fill in all personal details.";
-        return;
+    const fields = ["age", "height", "weight"];
+    let valid = true;
+    fields.forEach(id => {
+      const input = document.getElementById(id);
+      state[id] = input.value.trim();
+      if (!input.checkValidity() || !state[id]) valid = false;
+    });
+    if (!valid) {
+      detailsForm.reportValidity();
+      return;
     }
 
-    if (!Number.isFinite(age) || age < 13 || age > 100) {
-        detailsError.textContent = "Please enter an age between 13 and 100.";
-        ageInput.focus();
-        return;
-    }
+    const summary = document.getElementById("summary");
+    const entries = [
+      ["Main goal", state.goal], ["Fitness level", state.level], ["Workout time", state.duration],
+      ["Age", `${state.age} years`], ["Height", `${state.height} cm`], ["Weight", `${state.weight} kg`]
+    ];
+    summary.replaceChildren();
+    entries.forEach(([label, value]) => {
+      const item = document.createElement("div");
+      item.className = "summary-item";
+      const caption = document.createElement("small");
+      caption.textContent = label;
+      const result = document.createElement("b");
+      result.textContent = value;
+      item.append(caption, result);
+      summary.append(item);
+    });
+    document.getElementById("form-error").textContent = "";
+    goTo(5);
+  });
 
-    if (!Number.isFinite(height) || height < 100 || height > 250) {
-        detailsError.textContent = "Please enter a height between 100 and 250 cm.";
-        heightInput.focus();
-        return;
-    }
-
-    if (!Number.isFinite(weight) || weight < 25 || weight > 300) {
-        detailsError.textContent = "Please enter a weight between 25 and 300 kg.";
-        weightInput.focus();
-        return;
-    }
-
-    // Store personal details in application state.
-    state.age = age;
-    state.height = height;
-    state.weight = weight;
-
-    detailsError.textContent = "";
-
-    updateSummary();
-    showScreen(5);
-});
-
-// ------------------------------------------
-// COMPLETION SUMMARY
-// ------------------------------------------
-
-function updateSummary() {
-    document.getElementById("sumGoal").textContent = state.goal;
-    document.getElementById("sumLevel").textContent = state.level;
-    document.getElementById("sumDuration").textContent = state.duration;
-    document.getElementById("sumAge").textContent = `${state.age} years`;
-    document.getElementById("sumHeight").textContent = `${state.height} cm`;
-    document.getElementById("sumWeight").textContent = `${state.weight} kg`;
-}
-
-// ------------------------------------------
-// RESET APPLICATION
-// ------------------------------------------
-
-function restartApplication() {
-    state.screen = 0;
-    state.goal = "";
-    state.level = "";
-    state.duration = "";
-    state.age = "";
-    state.height = "";
-    state.weight = "";
-
+  document.getElementById("restart").addEventListener("click", () => {
+    Object.assign(state, { screen: 0, goal: "", level: "", duration: "", age: "", height: "", weight: "" });
+    document.querySelectorAll("[data-value]").forEach(option => {
+      option.classList.remove("selected");
+      option.setAttribute("aria-pressed", "false");
+    });
     detailsForm.reset();
-    detailsError.textContent = "";
+    document.getElementById("summary").replaceChildren();
+    document.getElementById("form-error").textContent = "";
+    goTo(0);
+  });
 
-    document.querySelectorAll(".choice-card").forEach((button) => {
-        button.classList.remove("selected");
-        button.setAttribute("aria-pressed", "false");
-    });
-
-    Object.keys(selectionErrors).forEach((groupName) => {
-        const errorElement = document.getElementById(`${groupName}Error`);
-
-        if (errorElement) {
-            errorElement.textContent = "";
-        }
-    });
-
-    document.getElementById("sumGoal").textContent = "—";
-    document.getElementById("sumLevel").textContent = "—";
-    document.getElementById("sumDuration").textContent = "—";
-    document.getElementById("sumAge").textContent = "—";
-    document.getElementById("sumHeight").textContent = "—";
-    document.getElementById("sumWeight").textContent = "—";
-
-    showScreen(0);
-}
-
-// ------------------------------------------
-// EVENT DELEGATION
-// One click listener handles navigation
-// and choice-card interactions.
-// ------------------------------------------
-
-main.addEventListener("click", function (event) {
-    const button = event.target.closest("button");
-
-    if (!button || !main.contains(button)) {
-        return;
-    }
-
-    if (button.matches("[data-choice-group]")) {
-        return;
-    }
-
-    if (button.closest("[data-choice-group]")) {
-        selectChoice(button);
-        return;
-    }
-
-    if (button.hasAttribute("data-next")) {
-        if (validateCurrentScreen()) {
-            showScreen(state.screen + 1);
-        }
-
-        return;
-    }
-
-    if (button.hasAttribute("data-back")) {
-        showScreen(state.screen - 1);
-        return;
-    }
-
-    if (button.id === "restart") {
-        restartApplication();
-    }
-});
-
-// ------------------------------------------
-// KEYBOARD NAVIGATION FOR CHOICE CARDS
-// Arrow keys move between choices.
-// Enter and Space use native button behavior.
-// ------------------------------------------
-
-main.addEventListener("keydown", function (event) {
-    const currentButton = event.target.closest(
-        "[data-choice-group] .choice-card"
-    );
-
-    if (!currentButton) {
-        return;
-    }
-
-    const group = currentButton.closest("[data-choice-group]");
-    const choices = Array.from(group.querySelectorAll(".choice-card"));
-
-    const currentIndex = choices.indexOf(currentButton);
-    let nextIndex = currentIndex;
-
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-        nextIndex = (currentIndex + 1) % choices.length;
-    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-        nextIndex = (currentIndex - 1 + choices.length) % choices.length;
-    } else {
-        return;
-    }
-
-    event.preventDefault();
-    choices[nextIndex].focus();
-});
-
-// ------------------------------------------
-// APPLICATION INITIALIZATION
-// ------------------------------------------
-
-showScreen(0);
+  render();
+})();
