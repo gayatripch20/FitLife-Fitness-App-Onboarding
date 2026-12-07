@@ -1,0 +1,10 @@
+FITLIFE PROJECT - START HERE
+
+1. Open this folder in PyCharm.
+2. Open index.html in Chrome.
+3. Test all six screens using README.md.
+4. Complete docs/USABILITY_TEST.md using real test observations.
+5. Add your actual Figma URL to FIGMA_LINK.txt.
+6. Commit and push the project to your GitHub repository.
+
+The project uses plain HTML, CSS and JavaScript. No package installation is needed.

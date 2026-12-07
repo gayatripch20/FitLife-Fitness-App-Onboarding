@@ -3,101 +3,115 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="FitLife responsive fitness onboarding prototype">
+  <meta name="description" content="FitLife fitness onboarding prototype. Set your goal and create a simple workout plan.">
   <title>FitLife | Fitness Onboarding</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
 </head>
 <body>
   <main class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="FitLife home"><span class="brand-mark">F</span> fitlife</a>
-      <span class="top-note">YOUR JOURNEY, YOUR PACE</span>
+      <a class="brand" href="#" aria-label="FitLife home"><span class="brand-mark">F</span> FitLife</a>
+      <span class="topbar-note">Your journey, your pace.</span>
     </header>
 
-    <section class="onboarding-card" aria-live="polite">
+    <section class="app-card" aria-label="Fitness onboarding">
       <div class="progress-area">
-        <div class="progress-meta"><span id="step-label">WELCOME</span><span id="progress-label">Step 1 of 6</span></div>
-        <div class="progress-track" role="progressbar" aria-label="Onboarding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="progress-meta">
+          <span id="stepName">Welcome</span>
+          <span id="progressText">0% complete</span>
+        </div>
+        <div id="progressTrack" class="progress-track" role="progressbar"
+             aria-label="Onboarding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
       </div>
 
-      <section class="screen active" data-screen="0" aria-hidden="false">
-        <div class="welcome-layout">
-          <div class="welcome-copy">
-            <p class="eyebrow">SMALL STEPS. BIG CHANGES.</p>
-            <h1>Build a healthier<br><span>you.</span></h1>
-            <p class="lead">A fitness routine that fits your life starts with understanding your goals. Let’s make a plan that feels right for you.</p>
-            <button class="btn primary" data-next>Let’s get started <span aria-hidden="true">→</span></button>
+      <div id="liveMessage" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+      <section class="screen active" data-screen="0" aria-labelledby="welcomeTitle">
+        <div class="welcome-art" aria-hidden="true">
+          <div class="sun"></div><div class="figure">🧘</div><div class="art-orbit"></div>
+        </div>
+        <p class="eyebrow">WELCOME TO FITLIFE</p>
+        <h1 id="welcomeTitle" tabindex="-1">Small steps.<br><span>Stronger you.</span></h1>
+        <p class="intro">Build a routine that fits your life. Tell us a little about your goals and we’ll shape a starting plan for you.</p>
+        <button class="btn btn-primary full" type="button" data-next>Get started <span aria-hidden="true">→</span></button>
+        <p class="fine-print">About 2 minutes · You can change your choices later</p>
+      </section>
+
+      <section class="screen" data-screen="1" aria-labelledby="goalTitle" hidden>
+        <p class="eyebrow">STEP 1 OF 4</p>
+        <h2 id="goalTitle" tabindex="-1">What is your main fitness goal?</h2>
+        <p class="intro">Choose the result you would most like to work toward.</p>
+        <div class="choice-grid" data-choice-group="goal" role="group" aria-label="Fitness goal">
+          <button class="choice-card" type="button" data-value="Build strength" aria-pressed="false"><span class="choice-icon">🏋️</span><strong>Build strength</strong><small>Feel stronger every day</small></button>
+          <button class="choice-card" type="button" data-value="Lose weight" aria-pressed="false"><span class="choice-icon">🥗</span><strong>Lose weight</strong><small>Create healthy habits</small></button>
+          <button class="choice-card" type="button" data-value="Improve fitness" aria-pressed="false"><span class="choice-icon">🏃</span><strong>Improve fitness</strong><small>Build stamina and energy</small></button>
+          <button class="choice-card" type="button" data-value="Stay active" aria-pressed="false"><span class="choice-icon">🌿</span><strong>Stay active</strong><small>Move more consistently</small></button>
+        </div>
+        <p class="error-message" id="goalError" role="alert"></p>
+        <div class="button-row"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn btn-primary" type="button" data-next>Continue</button></div>
+      </section>
+
+      <section class="screen" data-screen="2" aria-labelledby="levelTitle" hidden>
+        <p class="eyebrow">STEP 2 OF 4</p>
+        <h2 id="levelTitle" tabindex="-1">How would you describe your fitness level?</h2>
+        <p class="intro">There is no wrong answer. We’ll use this to suggest a comfortable starting point.</p>
+        <div class="choice-list" data-choice-group="level" role="group" aria-label="Fitness level">
+          <button class="choice-card horizontal" type="button" data-value="Beginner" aria-pressed="false"><span class="choice-icon">🌱</span><span><strong>Beginner</strong><small>I’m just getting started</small></span></button>
+          <button class="choice-card horizontal" type="button" data-value="Intermediate" aria-pressed="false"><span class="choice-icon">🌿</span><span><strong>Intermediate</strong><small>I exercise from time to time</small></span></button>
+          <button class="choice-card horizontal" type="button" data-value="Advanced" aria-pressed="false"><span class="choice-icon">🔥</span><span><strong>Advanced</strong><small>I have a regular routine</small></span></button>
+        </div>
+        <p class="error-message" id="levelError" role="alert"></p>
+        <div class="button-row"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn btn-primary" type="button" data-next>Continue</button></div>
+      </section>
+
+      <section class="screen" data-screen="3" aria-labelledby="durationTitle" hidden>
+        <p class="eyebrow">STEP 3 OF 4</p>
+        <h2 id="durationTitle" tabindex="-1">How much time can you set aside?</h2>
+        <p class="intro">Pick a realistic workout length for a typical day.</p>
+        <div class="choice-grid durations" data-choice-group="duration" role="group" aria-label="Workout duration">
+          <button class="choice-card duration-card" type="button" data-value="15 minutes" aria-pressed="false"><span class="duration-number">15</span><strong>minutes</strong><small>Quick and easy</small></button>
+          <button class="choice-card duration-card" type="button" data-value="30 minutes" aria-pressed="false"><span class="duration-number">30</span><strong>minutes</strong><small>Balanced routine</small></button>
+          <button class="choice-card duration-card" type="button" data-value="45 minutes" aria-pressed="false"><span class="duration-number">45</span><strong>minutes</strong><small>Extra time to focus</small></button>
+          <button class="choice-card duration-card" type="button" data-value="60 minutes" aria-pressed="false"><span class="duration-number">60</span><strong>minutes</strong><small>Longer sessions</small></button>
+        </div>
+        <p class="error-message" id="durationError" role="alert"></p>
+        <div class="button-row"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn btn-primary" type="button" data-next>Continue</button></div>
+      </section>
+
+      <section class="screen" data-screen="4" aria-labelledby="detailsTitle" hidden>
+        <p class="eyebrow">STEP 4 OF 4</p>
+        <h2 id="detailsTitle" tabindex="-1">A few details to personalize your plan</h2>
+        <p class="intro">These optional planning details help demonstrate form validation in this prototype.</p>
+        <form id="detailsForm" novalidate>
+          <div class="form-grid">
+            <label>Age <span>(13–120)</span><input name="age" type="number" min="13" max="120" inputmode="numeric" placeholder="e.g. 24" required></label>
+            <label>Height (cm) <span>(100–250)</span><input name="height" type="number" min="100" max="250" inputmode="decimal" placeholder="e.g. 165" required></label>
+            <label>Weight (kg) <span>(25–300)</span><input name="weight" type="number" min="25" max="300" inputmode="decimal" placeholder="e.g. 60" required></label>
           </div>
-          <div class="hero-art" aria-label="Fitness illustration" role="img">
-            <div class="sun"></div><div class="art-circle"></div>
-            <div class="person"><span class="head"></span><span class="body"></span><span class="arm left"></span><span class="arm right"></span><span class="leg left"></span><span class="leg right"></span></div>
-            <span class="art-caption">MOVE WITH PURPOSE</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="screen" data-screen="1" aria-hidden="true" inert>
-        <p class="eyebrow">STEP 02 · YOUR WHY</p><h2>What’s your main fitness goal?</h2>
-        <p class="sublead">Choose the goal you want to focus on first.</p>
-        <div class="choice-grid" data-choice-group="goal">
-          <button type="button" class="choice" aria-pressed="false" data-value="Build strength"><span class="choice-icon">✦</span><b>Build strength</b><small>Feel stronger every day</small></button>
-          <button type="button" class="choice" aria-pressed="false" data-value="Lose weight"><span class="choice-icon">↗</span><b>Lose weight</b><small>Work toward a healthy balance</small></button>
-          <button type="button" class="choice" aria-pressed="false" data-value="Improve fitness"><span class="choice-icon">♡</span><b>Improve fitness</b><small>Boost energy and stamina</small></button>
-          <button type="button" class="choice" aria-pressed="false" data-value="Stay active"><span class="choice-icon">☀</span><b>Stay active</b><small>Make movement a habit</small></button>
-        </div>
-      </section>
-
-      <section class="screen" data-screen="2" aria-hidden="true" inert>
-        <p class="eyebrow">STEP 03 · YOUR STARTING POINT</p><h2>How would you describe your fitness level?</h2>
-        <p class="sublead">There’s no wrong answer. We’ll adapt your plan to you.</p>
-        <div class="choice-list" data-choice-group="level">
-          <button type="button" class="choice horizontal" aria-pressed="false" data-value="Beginner"><span class="choice-icon">🌱</span><span><b>Beginner</b><small>I’m just getting started</small></span><span class="radio"></span></button>
-          <button type="button" class="choice horizontal" aria-pressed="false" data-value="Intermediate"><span class="choice-icon">⚡</span><span><b>Intermediate</b><small>I exercise from time to time</small></span><span class="radio"></span></button>
-          <button type="button" class="choice horizontal" aria-pressed="false" data-value="Advanced"><span class="choice-icon">🏅</span><span><b>Advanced</b><small>I have a regular fitness routine</small></span><span class="radio"></span></button>
-        </div>
-      </section>
-
-      <section class="screen" data-screen="3" aria-hidden="true" inert>
-        <p class="eyebrow">STEP 04 · YOUR ROUTINE</p><h2>How much time can you set aside?</h2>
-        <p class="sublead">Pick a realistic workout duration for most days.</p>
-        <div class="duration-grid" data-choice-group="duration">
-          <button type="button" class="duration-choice" aria-pressed="false" data-value="15 minutes"><strong>15</strong><span>MIN / DAY</span><small>Quick & easy</small></button>
-          <button type="button" class="duration-choice" aria-pressed="false" data-value="30 minutes"><strong>30</strong><span>MIN / DAY</span><small>Balanced</small></button>
-          <button type="button" class="duration-choice" aria-pressed="false" data-value="45 minutes"><strong>45</strong><span>MIN / DAY</span><small>More focus</small></button>
-          <button type="button" class="duration-choice" aria-pressed="false" data-value="60 minutes"><strong>60</strong><span>MIN / DAY</span><small>Deep session</small></button>
-        </div>
-      </section>
-
-      <section class="screen" data-screen="4" aria-hidden="true" inert>
-        <p class="eyebrow">STEP 05 · A FEW DETAILS</p><h2>Let’s personalize your plan.</h2>
-        <p class="sublead">Enter your details to complete your profile.</p>
-        <form id="details-form" class="details-form">
-          <label>Age <input type="number" id="age" min="13" max="100" placeholder="e.g. 22" required></label>
-          <label>Height (cm) <input type="number" id="height" min="100" max="250" placeholder="e.g. 165" required></label>
-          <label>Weight (kg) <input type="number" id="weight" min="30" max="300" placeholder="e.g. 58" required></label>
-          <p class="form-error" id="form-error" role="alert"></p>
-          <button class="btn primary" type="submit">Create my plan <span aria-hidden="true">→</span></button>
+          <p class="error-message" id="detailsError" role="alert"></p>
+          <div class="button-row"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn btn-primary" type="submit">Create my plan</button></div>
         </form>
       </section>
 
-      <section class="screen" data-screen="5" aria-hidden="true" inert>
-        <div class="complete-icon">✓</div><p class="eyebrow">YOU’RE ALL SET</p><h2>Your FitLife journey starts now.</h2>
-        <p class="sublead">Here’s a snapshot of your personalized starting point.</p>
-        <div class="summary" id="summary"></div>
-        <button class="btn primary" id="restart">Start again ↻</button>
+      <section class="screen" data-screen="5" aria-labelledby="completeTitle" hidden>
+        <div class="complete-icon" aria-hidden="true">✓</div>
+        <p class="eyebrow">YOU’RE READY</p>
+        <h2 id="completeTitle" tabindex="-1">Your starting plan is set!</h2>
+        <p class="intro">Great work taking the first step. Here is your FitLife snapshot.</p>
+        <dl class="summary-list">
+          <div><dt>Main goal</dt><dd id="sumGoal">—</dd></div>
+          <div><dt>Fitness level</dt><dd id="sumLevel">—</dd></div>
+          <div><dt>Workout time</dt><dd id="sumDuration">—</dd></div>
+          <div><dt>Your details</dt><dd id="sumDetails">—</dd></div>
+        </dl>
+        <div class="button-row"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn btn-primary" id="restart" type="button">Start again</button></div>
       </section>
-
-      <footer class="card-footer">
-        <button class="btn text-btn" id="back" disabled>← Back</button>
-        <span id="footer-hint">You’re in control of your pace</span>
-        <button class="btn next-btn" id="continue" disabled>Continue →</button>
-      </footer>
     </section>
-    <p class="page-foot">FITLIFE · MOVE BETTER, FEEL BETTER</p>
+
+    <footer class="page-footer">© 2026 FitLife. Your journey, your pace.</footer>
   </main>
-  <script src="js/app.js"></script>
 </body>
 </html>

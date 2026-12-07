@@ -1,44 +1,43 @@
-# Usability Test Report – FitLife Responsive Onboarding
+# FitLife Usability Test Report
 
-## 1. Objective
-Evaluate whether a first-time user can complete the six-screen onboarding flow and whether the interface adapts to mobile, tablet and desktop viewports.
+## Purpose
+Check that users can complete the six-screen FitLife onboarding flow, understand each step, recover from validation errors and use the interface at different viewport sizes.
 
-## 2. Test setup
-- Application: FitLife responsive web prototype
-- Browser intended for verification: Google Chrome
-- Suggested viewports: Mobile 390 × 844 px; Tablet 768 × 1024 px; Desktop 1440 × 900 px
-- Test method: Functional walkthrough, keyboard navigation and responsive viewport inspection
+## Test environment
+- Browser: ______________________________
+- Operating system/device: ______________________________
+- Screen size(s): ______________________________
+- Tester/date: ______________________________
 
-## 3. Test cases and results
+## Test cases and results
 
-| ID | Test action | Expected result | Result to record |
-|---|---|---|---|
-| UT-01 | Open `index.html` | Welcome screen and progress indicator appear | Pending local verification |
-| UT-02 | Click Get Started | Fitness Goal screen appears | Pending local verification |
-| UT-03 | Continue without choosing a goal | Continue remains disabled | Pending local verification |
-| UT-04 | Choose a goal | Selected card is highlighted and Continue is enabled | Pending local verification |
-| UT-05 | Choose a fitness level | Selected option is highlighted and Continue is enabled | Pending local verification |
-| UT-06 | Choose workout duration | Selected duration is highlighted and Continue is enabled | Pending local verification |
-| UT-07 | Submit empty or out-of-range personal details | Browser validation prevents completion | Pending local verification |
-| UT-08 | Enter valid age, height and weight | Completion screen shows the selected choices and entered details | Pending local verification |
-| UT-09 | Use Back during onboarding | Previous screen appears and prior choices remain selected | Pending local verification |
-| UT-10 | Use Start again | Welcome screen appears and choices/form/summary are cleared | Pending local verification |
-| UT-11 | Use arrow keys on a choice card | Focus moves through options in that choice group | Pending local verification |
-| UT-12 | Inspect at 390 × 844 px | Content stacks and remains readable without horizontal overflow | Pending local verification |
-| UT-13 | Inspect at 768 × 1024 px | Tablet layout and adaptive spacing are applied | Pending local verification |
-| UT-14 | Inspect at 1440 × 900 px | Wide centered layout and desktop welcome composition appear | Pending local verification |
+| ID | Test action | Expected result | Actual result / notes | Pass or fail |
+|---|---|---|---|---|
+| UT-01 | Open `index.html` in Chrome | Welcome screen loads without a JavaScript or CSS error | To be completed by tester | |
+| UT-02 | Click Get started | Fitness Goal screen appears | To be completed by tester | |
+| UT-03 | Click Continue without choosing a goal | Helpful validation message appears; user stays on the screen | To be completed by tester | |
+| UT-04 | Choose a goal and continue | Fitness Level screen appears | To be completed by tester | |
+| UT-05 | Choose a fitness level and continue | Workout Schedule screen appears | To be completed by tester | |
+| UT-06 | Choose a duration and continue | Personal Details screen appears | To be completed by tester | |
+| UT-07 | Submit blank or out-of-range details | Validation message appears and invalid field receives focus | To be completed by tester | |
+| UT-08 | Submit valid age, height and weight | Completion screen displays the selected values | To be completed by tester | |
+| UT-09 | Click Start again | App returns to Welcome and clears previous choices | To be completed by tester | |
+| UT-10 | Use Tab, arrow keys and Enter on choice cards | Focus is visible; arrow keys move focus; Enter activates a focused button | To be completed by tester | |
+| UT-11 | Resize browser to mobile width | Cards and form fields fit without horizontal scrolling | To be completed by tester | |
+| UT-12 | Enable reduced-motion preference | Non-essential transitions are reduced | To be completed by tester | |
 
-## 4. Usability observations to check
-- Progress indicator communicates the current onboarding step.
-- Continue is disabled until a required choice is made.
-- Back navigation preserves earlier selections.
-- Personal details use browser range validation.
-- Choice controls expose their selected state to assistive technology.
-- Arrow keys move focus between options within a choice group.
-- Hidden screens are removed from keyboard navigation.
+## Observed pain points
+Record issues actually observed during testing:
+1. ______________________________________________
+2. ______________________________________________
+3. ______________________________________________
 
-## 5. Issues and recommendations
-Record any layout overflow, unclear labels, slow transitions, validation problems or keyboard-accessibility issues found during the actual test. Add screenshots from your own browser or Figma prototype if the assignment requires visual evidence.
+## Recommendations
+- Keep labels and instructions short and clear.
+- Preserve visible keyboard focus.
+- Keep validation messages beside the related form.
+- Test on both narrow mobile and desktop widths.
+- Retest the full flow after any code change.
 
-## 6. Final test summary
-Do not mark a test as Pass until it has been run on the actual device/browser. Replace each “Pending local verification” entry with Pass or Fail and add a short note for any failure before submitting this report.
+## Summary
+Complete this section after testing. State the number of test cases passed, failed and any remaining issues. Do not report unperformed tests as successful.
